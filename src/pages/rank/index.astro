@@ -1,0 +1,58 @@
+---
+import { getCollection } from "astro:content";
+import MainGridLayout from "@layouts/MainGridLayout.astro";
+
+// 获取所有文章，构建映射
+const allPosts = await getCollection("posts", ({ data }) => {
+	return import.meta.env.PROD ? data.draft !== true : true;
+});
+
+// 尝试加载排名数据
+let rankData: { path: string; views: number }[] = [];
+try {
+	rankData = (await import("../../../public/rank-data.json")).default;
+} catch {
+	// rank-data.json 不存在时静默处理
+}
+---
+
+<MainGridLayout title="访问排名" description="博客访问量排名统计">
+	<div class="flex flex-col">
+		<!-- 标题说明 -->
+		<div class="card-base p-6 mb-8 onload-animation">
+			<h1 class="text-3xl font-bold text-[var(--primary)] mb-3">访问排名</h1>
+			{rankData.length > 0 ? (
+				<>
+					<p class="text-neutral-700 dark:text-neutral-300 leading-relaxed">
+						近 90 天文章访问量 TOP 10
+					</p>
+					<p class="text-neutral-500 dark:text-neutral-400 text-sm mt-2">
+						注：排名数据需要配置分析服务后生效。
+					</p>
+				</>
+			) : (
+				<p class="text-neutral-500 dark:text-neutral-400 leading-relaxed">
+					暂无排名数据。请配置分析服务并生成 rank-data.json 后查看。
+				</p>
+			)}
+		</div>
+
+		{rankData.length > 0 && (
+			<div class="transition flex flex-col rounded-[var(--radius-large)] bg-[var(--card-bg)] py-1 md:py-0 md:bg-transparent md:gap-4 mb-4">
+				{rankData.sort((a, b) => b.views - a.views).slice(0, 10).map((item, index) => (
+					<div class="card-base flex items-center gap-3 p-4 onload-animation">
+						<span class="text-lg w-8 text-center flex-shrink-0">
+							{index < 3 ? ['🥇', '🥈', '🥉'][index] : <span class="text-sm text-neutral-500">{index + 1}</span>}
+						</span>
+						<span class="flex-1 text-sm text-neutral-700 dark:text-neutral-300 truncate">
+							{item.path}
+						</span>
+						<span class="text-sm font-bold text-[var(--primary)] flex-shrink-0">
+							{item.views} 次
+						</span>
+					</div>
+				))}
+			</div>
+		)}
+	</div>
+</MainGridLayout>

@@ -1,0 +1,51 @@
+---
+import MainGridLayout from "../layouts/MainGridLayout.astro";
+---
+
+<MainGridLayout title="访讯留志" description="访讯留志">
+    <!-- 标题区域 -->
+    <div class="message-board-header card-base z-10 px-6 md:px-9 py-6 relative w-full mb-4">
+        <h1 class="text-3xl font-bold text-[var(--primary)] mb-3">访讯留志</h1>
+        <p class="text-sm text-neutral-600 dark:text-neutral-400 leading-relaxed">
+            欢迎来到这里，留下你的足迹吧。
+        </p>
+    </div>
+
+    <!-- 留言区域 -->
+    <div class="message-board-content card-base z-10 px-6 md:px-9 py-6 relative w-full">
+        <p class="text-neutral-500 dark:text-neutral-400 text-sm">留言功能已移除。</p>
+    </div>
+</MainGridLayout>
+
+<style>
+    .message-board-header {
+        animation: fade-in-up 300ms ease-out;
+        animation-fill-mode: forwards;
+    }
+
+    .message-board-content {
+        animation: fade-in-up 300ms ease-out backwards;
+        animation-delay: 100ms;
+    }
+
+    @keyframes fade-in-up {
+        0% {
+            transform: translateY(0.75rem);
+            opacity: 0;
+        }
+        100% {
+            transform: translateY(0);
+            opacity: 1;
+        }
+    }
+
+    @media (max-width: 640px) {
+        .message-board-header {
+            padding: 1rem 1rem;
+        }
+
+        .message-board-content {
+            padding: 1rem 1rem;
+        }
+    }
+</style>

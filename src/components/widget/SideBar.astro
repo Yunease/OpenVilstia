@@ -1,0 +1,31 @@
+---
+import type { MarkdownHeading } from "astro";
+import BlogStats from ".././BlogStats.astro";
+import SiteAge from ".././SiteAge.astro";
+import VisitStats from ".././VisitStats.astro";
+import Categories from "./Categories.astro";
+import Collections from "./Collections.astro";
+import Profile from "./Profile.astro";
+import Tag from "./Tags.astro";
+import { sidebarConfig } from "../../config";
+
+interface Props {
+	class?: string;
+	headings?: MarkdownHeading[];
+}
+
+const className = Astro.props.class;
+---
+<div id="sidebar" class:list={[className, "w-full"]}>
+    <div class="flex flex-col w-full gap-4 mb-4">
+        {sidebarConfig.profile && <Profile></Profile>}
+        {sidebarConfig.siteAge && <SiteAge></SiteAge>}
+        {sidebarConfig.blogStats && <BlogStats></BlogStats>}
+        {sidebarConfig.visitStats && <VisitStats></VisitStats>}
+    </div>
+    <div id="sidebar-sticky" class="transition-all duration-700 flex flex-col w-full gap-4 top-4 sticky top-4">
+        {sidebarConfig.categories && <Categories class="onload-animation" style="animation-delay: 150ms"></Categories>}
+        {sidebarConfig.collections && <Collections class="onload-animation" style="animation-delay: 175ms"></Collections>}
+        {sidebarConfig.tags && <Tag class="onload-animation" style="animation-delay: 200ms"></Tag>}
+    </div>
+</div>

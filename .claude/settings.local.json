@@ -1,0 +1,11 @@
+{
+  "permissions": {
+    "allow": [
+      "Bash(rm -f \"D:/Astro/OpenVilstia/scripts/fetch-rank.js\")",
+      "Bash(rm -f \"D:/Astro/OpenVilstia/public/rank-data.json\")",
+      "Bash(rm -rf \"D:/Astro/OpenVilstia/public/.well-known\")",
+      "Bash(npx astro *)",
+      "Bash(npx --yes astro check)"
+    ]
+  }
+}
